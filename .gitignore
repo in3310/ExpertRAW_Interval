@@ -1,0 +1,6 @@
+work/
+*.apk
+*.jks
+*.pass
+*.dng
+__pycache__/
