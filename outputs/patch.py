@@ -203,3 +203,16 @@ s=s[:i]+"""
     invoke-static {v0, p2}, Ltrail/Raw;->lensLevel(II)V
 """+s[i:]
 p.write_text(s,encoding='utf8')
+
+# Use the same AndroidX preferences as the stock settings screen.
+(b/'smali/trail').mkdir(exist_ok=True)
+shutil.copy('outputs/LosslessPreference.smali',b/'smali/trail')
+p=root/'setting/PreferenceSettingFragment.smali'
+s=p.read_text(encoding='utf8')
+i=s.index('    return-void',s.index('->initialize(Ljava/lang/String;)V',s.index('.method public onCreatePreferences(')))
+s=s[:i]+"""
+    invoke-virtual {p0}, Landroidx/preference/PreferenceFragmentCompat;->getPreferenceScreen()Landroidx/preference/PreferenceScreen;
+    move-result-object v0
+    invoke-static {v0}, Ltrail/LosslessPreference;->add(Landroidx/preference/PreferenceScreen;)V
+"""+s[i:]
+p.write_text(s,encoding='utf8')

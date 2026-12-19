@@ -28,3 +28,7 @@ Spacing is the first-to-last sensor timestamp difference divided by five. Total 
 | Front | RAW + HEIF | 0.696 | 4.72 | 5/5 |
 
 Each of the 20 bursts saved to its own folder. All 168 files from 120 shots were verified. The checks covered sensor timestamps, paired files, JPEG and HEIF decoding, and DNG pixel data.
+
+## Lossless DNG (development build)
+
+On the S22+ main camera, Android 16, RAW + JPEG, one single shot and a three-frame burst with no added delay produced four 4080 × 3060 DNGs. Each went from 24,999,536 bytes to about 12.98 MB and decoded in LibRaw. Three previously saved DNGs at different resolutions matched pixel for pixel after conversion. A separate 60-second probe failed on camera 56. No override ships in this build.

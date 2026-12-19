@@ -20,9 +20,15 @@ for file in sys.argv[1:]:
  assert 50706 in t
  print(file,'DNG',t[50706],t.get(306))
  if t.get(262)!=(32803,):t=tags(t[330][0])
- assert t[262]==(32803,) and t[258]==(16,) and t[259]==(1,)
+ assert t[262]==(32803,) and t[258]==(16,) and t[259] in ((1,),(7,))
  w,h=t[256][0],t[257][0]
- raw=b''.join(data[o:o+n] for o,n in zip(t[273],t[279]))
+ if t[259]==(7,):
+  import rawpy
+  with rawpy.imread(file) as decoded:
+   assert decoded.raw_image.shape==(h,w)
+   raw=decoded.raw_image.astype(order+'u2').tobytes()
+ else:
+  raw=b''.join(data[o:o+n] for o,n in zip(t[273],t[279]))
  assert len(raw)==w*h*2 and len(set(raw[:100000]))>8
  sha=hashlib.sha256(raw).hexdigest()
  assert sha not in seen

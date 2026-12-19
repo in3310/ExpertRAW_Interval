@@ -180,6 +180,7 @@ public class Raw extends CameraCaptureSession.CaptureCallback {
   if(live==null||live.get()!=s){live=new WeakReference<CameraCaptureSession>(s);Log.i(TAG,"preview "+rawId+" crop="+result.get(CaptureResult.SCALER_CROP_REGION)+" zoom="+result.get(CaptureResult.CONTROL_ZOOM_RATIO));}
   last=result;
  }
+ final boolean lossless;
  final Interval owner;
  final int token;
  final ImageReader input;
@@ -188,7 +189,7 @@ public class Raw extends CameraCaptureSession.CaptureCallback {
  ImageReader jpgReader;
  int format,angle;
  TotalCaptureResult meta;
- Raw(Interval c,ImageReader r,CameraCharacteristics info){owner=c;token=c.id;session=c.session;destination=c.destination;input=r;cc=info;}
+ Raw(Interval c,ImageReader r,CameraCharacteristics info){owner=c;lossless=Interval.losslessEnabled(c.a);token=c.id;session=c.session;destination=c.destination;input=r;cc=info;}
  // Reuse the still template only within a single burst. Camera2 build() takes
  // a snapshot. Exposure, focus and rotation are updated before each request.
  static final class Burst {
@@ -268,7 +269,7 @@ public class Raw extends CameraCaptureSession.CaptureCallback {
  }
  public void onCaptureCompleted(CameraCaptureSession s,CaptureRequest q,TotalCaptureResult result){
   if(pending!=this)return;
-  meta=result;Log.i(TAG,"exposure sensor="+result.get(CaptureResult.SENSOR_TIMESTAMP));signal(2);write();
+  meta=result;Log.i(TAG,"exposure sensor="+result.get(CaptureResult.SENSOR_TIMESTAMP)+" actualNs="+result.get(CaptureResult.SENSOR_EXPOSURE_TIME));signal(2);write();
   // Samsung may leave the picture listener detached outside its own capture.
   if(pending==this)io.postDelayed(new Runnable(){
    int attempts;
@@ -340,11 +341,23 @@ public class Raw extends CameraCaptureSession.CaptureCallback {
     Uri uri=cr.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI,v);
     if(uri==null)throw new IOException("insert failed");
     files.add(uri);
+    long expected=raw?(long)image.getWidth()*image.getHeight()*2:1024L;
     if(!raw&&heif)encode(cr,uri);else {OutputStream out=cr.openOutputStream(uri);
     try{
      if(raw){
       DngCreator d=new DngCreator(cc,meta);
-      try{d.setOrientation(new int[]{1,6,3,8}[angle/90]);d.writeImage(out,image);}finally{d.close();}
+      try{
+       d.setOrientation(new int[]{1,6,3,8}[angle/90]);
+       Runtime rt=Runtime.getRuntime();
+       long available=rt.maxMemory()-rt.totalMemory()+rt.freeMemory();
+       if(lossless&&available>expected*3+16777216L){
+        int w=image.getWidth(),h=image.getHeight();
+        LosslessDng data=new LosslessDng(w*h);
+        d.writeImage(data,image);
+        expected=data.save(out,w,h);
+        Log.i(TAG,"DNG original="+data.size()+" stored="+expected);
+       }else d.writeImage(out,image);
+      }finally{d.close();}
      }else{
       java.nio.ByteBuffer b=jpeg.getPlanes()[0].getBuffer().duplicate();
       if(b.remaining()<4||b.get(0)!=(byte)255||b.get(1)!=(byte)216)throw new IOException("invalid JPEG");
@@ -354,7 +367,7 @@ public class Raw extends CameraCaptureSession.CaptureCallback {
     }finally{out.close();}}
     ParcelFileDescriptor fd=cr.openFileDescriptor(uri,"r");
     long bytes=fd.getStatSize();fd.close();
-    if(bytes<(raw?(long)image.getWidth()*image.getHeight()*2:1024L))throw new IOException("short file");
+    if(bytes<expected)throw new IOException("short file");
     Log.i(TAG,"wrote "+file+" bytes="+bytes+" sensor="+stamp);
    }
    ContentValues pub=new ContentValues();pub.put("is_pending",0);

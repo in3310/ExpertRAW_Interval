@@ -1,5 +1,26 @@
 # Changelog / 更新紀錄
 
+## 2026-12-19T18:19:55+08:00 · v5.0.02.17-r2
+
+- 更新中英文說明，優先介紹縮時攝影。RAW 無損壓縮預設開啟，約節省一半 RAW 儲存空間。更新 min35 APK 校驗碼。
+- Updated both READMEs and the min35 APK checksum. Lossless RAW compression is on by default and saves about half the storage for RAW files.
+
+## 2026-12-19T18:13:30+08:00
+
+- 「相片」第二項改為「RAW 無損壓縮」，使用原廠 camera_switch_layout 與 SwitchCompat，移除新增項目的說明文字。保留預設開啟及既有偏好。S22+ 已驗證點擊開關、整列及重進頁面。
+- RAW lossless compression is now the second Pictures item, using the stock switch and row layout without a subtitle.
+
+## 2026-12-19T17:58:02+08:00
+
+- 將 DNG 無損壓縮從計時器移至「設定 → 相片」，未設定時預設開啟，沿用既有選擇。S22+ Android 16 已驗證點擊整列、開關與重新進入頁面後的狀態。
+- Moved lossless DNG compression to Settings → Pictures. Enabled by default, preserving saved preferences. Added an APK check for the settings and encoder classes.
+
+## 2026-12-19T17:34:40+08:00
+
+- 新增「DNG 無損壓縮」開關，預設關閉。單拍與間隔拍攝共用，使用 JPEG Lossless SOF3，記憶體不足、版面不符或未縮小時保留未壓縮格式。更新建置與解碼驗證工具。
+- S22+ Android 16 主鏡頭 RAW + JPEG 單拍及三張零間隔測試成功。單張 60 秒測試回報相機失敗，未開放此選項。新增實際曝光時間紀錄。
+- Optional lossless DNG compression for single shots and sequences. The 60 s probe failed on the S22+ main camera and is excluded from the build.
+
 ## 2026-12-19T06:39:12.0795998+08:00
 
 - Each interval session gets its own folder. The default is 200 shots. Updates keep saved preferences. The single min35 APK requires Android 15 or newer. Tested on Android 16 only.

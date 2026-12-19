@@ -4,7 +4,9 @@
 
 [下載 APK](https://github.com/in3310/ExpertRAW_Interval/releases) · [建置](BUILD.md) · [更新紀錄](CHANGELOG.md)
 
-Interval 為三星 Expert RAW 加入間隔攝影，可與原廠 App 共存。逐張儲存照片，方便後續製作星軌或縮時影片。
+Interval 為三星 Expert RAW 加入間隔攝影，可與原廠 App 共存。逐張儲存照片，方便後續製作縮時影片或星軌。
+
+**新增 RAW 無損壓縮功能。** 在不損失畫質的情況下，約可節省一半的 RAW 儲存空間。預設開啟，可在「設定 → 相片 → RAW 無損壓縮」中關閉。
 
 **只需下載 min35。** 最低安裝版本為 Android 15。已在 Galaxy S22+ 的 Android 16 實測，Android 15 尚未實測。
 

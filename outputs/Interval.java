@@ -255,6 +255,13 @@ public class Interval implements Runnable, View.OnClickListener {
    ViewGroup g=(ViewGroup)v;for(int i=0;i<g.getChildCount();i++)quiet(g.getChildAt(i));
   }
  }
+ public static String losslessTitle(){return Ui.LOSSLESS.get();}
+ public static boolean losslessEnabled(android.content.Context context){
+  return context.getSharedPreferences("interval_ui",0).getBoolean("lossless",true);
+ }
+ public static void setLossless(android.content.Context context,boolean on){
+  context.getSharedPreferences("interval_ui",0).edit().putBoolean("lossless",on).apply();
+ }
  void panelUI(){
   panel=new LinearLayout(a);panel.setOrientation(1);panel.setBackground(bg(0xf91d1d20,20));
   panel.setPadding(dp(16),dp(4),dp(16),dp(12));
@@ -460,6 +467,7 @@ public class Interval implements Runnable, View.OnClickListener {
 enum Ui {
  GALLERY("開啟相簿","打开相册","Open gallery"),
  GALLERY_ERROR("無法開啟相簿","无法打开相册","Could not open gallery"),
+ LOSSLESS("RAW 無損壓縮","RAW 无损压缩","Lossless RAW compression"),
  TITLE("間隔拍攝","间隔拍摄","Interval shooting"),
  SINGLE("拍攝一張照片","拍摄一张照片","Take a photo"),
  START("開始間隔拍攝","开始间隔拍摄","Start interval shooting"),

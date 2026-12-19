@@ -4,7 +4,9 @@
 
 [Download APK](https://github.com/in3310/ExpertRAW_Interval/releases) · [Build](BUILD.md) · [Changelog](CHANGELOG.md)
 
-Interval adds interval shooting to Samsung Expert RAW and installs alongside the original app. Capture individual frames for star trails or time-lapse videos.
+Interval adds interval shooting to Samsung Expert RAW and can be installed alongside the original app. Capture individual frames for time-lapse videos or star trails.
+
+**New: Lossless RAW compression.** Save approximately 50% of RAW storage space without compromising image quality. Enabled by default and can be disabled under Settings → Pictures → Lossless RAW compression.
 
 **Download the min35 APK.** It requires Android 15 or newer. Tested on a Galaxy S22+ running Android 16. Android 15 has not been tested.
 

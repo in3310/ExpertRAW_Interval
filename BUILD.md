@@ -24,12 +24,14 @@ Interval.java 負責計時與控制，Raw.java 負責拍攝及儲存，patch.py 
 
 ## Repack / 重新封裝
 
-After the first full build, run ./outputs/repack.ps1 to build the min35 APK after Java-only edits. Run the full build again if patch.py changes. Release checksums apply to the published APKs, not locally signed builds.
+After the first full build, run ./outputs/repack.ps1 to build the min35 APK after Java-only edits. Run the full build again if patch.py or LosslessPreference.smali changes. Release checksums apply to the published APKs, not locally signed builds.
 
-首次完整建置後，若僅修改 Java，可執行 ./outputs/repack.ps1 重新產生 min35 APK。修改 patch.py 後須重新完整建置。校驗碼適用於發布附件，自行簽署的檔案雜湊值會不同。
+首次完整建置後，若僅修改 Java，可執行 ./outputs/repack.ps1 重新產生 min35 APK。修改 patch.py 或 LosslessPreference.smali 後須重新完整建置。校驗碼適用於發布附件，自行簽署的檔案雜湊值會不同。
 
 ## HEIF
 
 The build and repack scripts download AndroidX HeifWriter 1.1.0 from Google Maven, verify the AAR SHA-256 and extract classes.jar with tar. For offline builds, cache the same artifact in work/heif.aar.
 
 建置及重新打包腳本會從 Google Maven 下載 AndroidX HeifWriter 1.1.0，驗證 SHA-256 後以 tar 解開。離線建置時可先放入 work/heif.aar。
+
+Compressed DNG verification requires rawpy (LibRaw). Run python outputs/verify_dng.py separately for the original and its compressed copy and compare the decoded pixel hashes.

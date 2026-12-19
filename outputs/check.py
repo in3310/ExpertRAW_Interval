@@ -11,4 +11,5 @@ with zipfile.ZipFile('work/signed/trail-signed.apk') as z,zipfile.ZipFile('outpu
   d=z.read('classes%d.dex'%j)
   assert d[12:32]==hashlib.sha1(d[32:]).digest() and zlib.adler32(d[12:])==int.from_bytes(d[8:12],'little')
   assert b'Ltrail/Interval;' in d
+  assert (b'Ltrail/LosslessPreference;' if j==3 else b'Ltrail/LosslessDng;') in d
  print('OK')
