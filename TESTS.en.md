@@ -32,3 +32,9 @@ Each of the 20 bursts saved to its own folder. All 168 files from 120 shots were
 ## Lossless DNG (development build)
 
 On the S22+ main camera, Android 16, RAW + JPEG, one single shot and a three-frame burst with no added delay produced four 4080 × 3060 DNGs. Each went from 24,999,536 bytes to about 12.98 MB and decoded in LibRaw. Three previously saved DNGs at different resolutions matched pixel for pixel after conversion. A separate 60-second probe failed on camera 56. No override ships in this build.
+
+## RAW correction switches (r3)
+
+On a Galaxy S22+ running Android 16, we took four RAW + JPEG single shots with lossless RAW compression off. With both corrections on, vignette only, distortion only and both off, the DNG GainMap / WarpRectilinear counts were 4/1, 4/0, 0/1 and 0/0 respectively. LibRaw decoded all four at 4080 × 3060.
+
+Separately, outputs/test_lens.py tested all eight combinations of compression and corrections on existing DNGs at three resolutions. All 24 outputs preserved the input Bayer values. Removing instructions cannot undo prior processing by the phone or prevent an editor from applying its own corrections.

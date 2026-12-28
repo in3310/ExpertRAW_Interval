@@ -180,7 +180,7 @@ public class Raw extends CameraCaptureSession.CaptureCallback {
   if(live==null||live.get()!=s){live=new WeakReference<CameraCaptureSession>(s);Log.i(TAG,"preview "+rawId+" crop="+result.get(CaptureResult.SCALER_CROP_REGION)+" zoom="+result.get(CaptureResult.CONTROL_ZOOM_RATIO));}
   last=result;
  }
- final boolean lossless;
+ final boolean lossless,vignette,distortion;
  final Interval owner;
  final int token;
  final ImageReader input;
@@ -189,7 +189,18 @@ public class Raw extends CameraCaptureSession.CaptureCallback {
  ImageReader jpgReader;
  int format,angle;
  TotalCaptureResult meta;
- Raw(Interval c,ImageReader r,CameraCharacteristics info){owner=c;lossless=Interval.losslessEnabled(c.a);token=c.id;session=c.session;destination=c.destination;input=r;cc=info;}
+ void writeRaw(DngCreator creator,OutputStream out,android.media.Image image)throws IOException{
+  if(vignette&&distortion){creator.writeImage(out,image);return;}
+  LensHeader header=new LensHeader(out,vignette,distortion);
+  creator.writeImage(header,image);
+  header.finish();
+ }
+ Raw(Interval c,ImageReader r,CameraCharacteristics info){
+  owner=c;
+  lossless=Interval.rawEnabled(c.a,Interval.LOSSLESS_KEY);
+  vignette=Interval.rawEnabled(c.a,Interval.VIGNETTE_KEY);
+  distortion=Interval.rawEnabled(c.a,Interval.DISTORTION_KEY);
+  token=c.id;session=c.session;destination=c.destination;input=r;cc=info;}
  // Reuse the still template only within a single burst. Camera2 build() takes
  // a snapshot. Exposure, focus and rotation are updated before each request.
  static final class Burst {
@@ -353,10 +364,10 @@ public class Raw extends CameraCaptureSession.CaptureCallback {
        if(lossless&&available>expected*3+16777216L){
         int w=image.getWidth(),h=image.getHeight();
         LosslessDng data=new LosslessDng(w*h);
-        d.writeImage(data,image);
+        writeRaw(d,data,image);
         expected=data.save(out,w,h);
         Log.i(TAG,"DNG original="+data.size()+" stored="+expected);
-       }else d.writeImage(out,image);
+       }else writeRaw(d,out,image);
       }finally{d.close();}
      }else{
       java.nio.ByteBuffer b=jpeg.getPlanes()[0].getBuffer().duplicate();

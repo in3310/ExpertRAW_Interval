@@ -255,12 +255,18 @@ public class Interval implements Runnable, View.OnClickListener {
    ViewGroup g=(ViewGroup)v;for(int i=0;i<g.getChildCount();i++)quiet(g.getChildAt(i));
   }
  }
- public static String losslessTitle(){return Ui.LOSSLESS.get();}
- public static boolean losslessEnabled(android.content.Context context){
-  return context.getSharedPreferences("interval_ui",0).getBoolean("lossless",true);
+ static final String LOSSLESS_KEY="lossless", VIGNETTE_KEY="raw_vignette", DISTORTION_KEY="raw_distortion";
+ public static String rawKey(int index){
+  return index==0?LOSSLESS_KEY:index==1?VIGNETTE_KEY:DISTORTION_KEY;
  }
- public static void setLossless(android.content.Context context,boolean on){
-  context.getSharedPreferences("interval_ui",0).edit().putBoolean("lossless",on).apply();
+ public static String rawTitle(int index){
+  return (index==0?Ui.LOSSLESS:index==1?Ui.VIGNETTE:Ui.DISTORTION).get();
+ }
+ public static boolean rawEnabled(android.content.Context context,String key){
+  return context.getSharedPreferences("interval_ui",0).getBoolean(key,true);
+ }
+ public static void setRawEnabled(android.content.Context context,String key,boolean on){
+  context.getSharedPreferences("interval_ui",0).edit().putBoolean(key,on).apply();
  }
  void panelUI(){
   panel=new LinearLayout(a);panel.setOrientation(1);panel.setBackground(bg(0xf91d1d20,20));
@@ -467,6 +473,8 @@ public class Interval implements Runnable, View.OnClickListener {
 enum Ui {
  GALLERY("開啟相簿","打开相册","Open gallery"),
  GALLERY_ERROR("無法開啟相簿","无法打开相册","Could not open gallery"),
+ VIGNETTE("RAW 暗角校正","RAW 暗角校正","RAW vignette correction"),
+ DISTORTION("RAW 畸變校正","RAW 畸变校正","RAW distortion correction"),
  LOSSLESS("RAW 無損壓縮","RAW 无损压缩","Lossless RAW compression"),
  TITLE("間隔拍攝","间隔拍摄","Interval shooting"),
  SINGLE("拍攝一張照片","拍摄一张照片","Take a photo"),

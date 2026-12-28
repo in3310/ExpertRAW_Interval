@@ -6,7 +6,9 @@
 
 Interval adds interval shooting to Samsung Expert RAW and can be installed alongside the original app. Capture individual frames for time-lapse videos or star trails.
 
-**New: Lossless RAW compression.** Save approximately 50% of RAW storage space without compromising image quality. Enabled by default and can be disabled under Settings → Pictures → Lossless RAW compression.
+**Lossless RAW compression.** Save approximately 50% of RAW storage space without compromising image quality. Enabled by default and can be disabled under Settings → Pictures → Lossless RAW compression.
+
+**RAW vignette correction and RAW distortion correction** are both on by default. In Settings → Pictures, you can turn either one off below Lossless RAW compression. Interval then omits the corresponding correction instructions from new DNGs without changing the RAW pixels.
 
 **Download the min35 APK.** It requires Android 15 or newer. Tested on a Galaxy S22+ running Android 16. Android 15 has not been tested.
 

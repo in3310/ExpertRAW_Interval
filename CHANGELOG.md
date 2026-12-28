@@ -1,5 +1,10 @@
 # Changelog / 更新紀錄
 
+## 2026-12-28T22:28:08+08:00 · v5.0.02.17-r3
+
+- 加入獨立的 RAW 暗角校正與畸變校正開關，預設皆開。S22+ 四種組合實拍通過。更新中英文說明、測試、回歸測試程式及 APK 校驗碼。
+- Added separate RAW vignette and distortion correction switches, both on by default. Verified all four combinations on the S22+. Updated documentation, regression tests and the APK checksum.
+
 ## 2026-12-19T18:19:55+08:00 · v5.0.02.17-r2
 
 - 更新中英文說明，優先介紹縮時攝影。RAW 無損壓縮預設開啟，約節省一半 RAW 儲存空間。更新 min35 APK 校驗碼。
